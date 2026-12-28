@@ -74,9 +74,22 @@
   }
 }
 
+.profileStatus {
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+
+  @include flex(flex, flex-start, center);
+
+  @include media-tablet-small {
+    width: fit-content;
+    max-width: 100%;
+  }
+}
+
 .profileName {
   overflow: hidden;
-  flex: 1 1 auto;
+  flex: 0 1 auto;
 
   min-width: 0;
 
@@ -89,8 +102,20 @@
   }
 
   @include media-tablet-small {
-    width: 100%;
+    width: fit-content;
+    max-width: 100%;
   }
+}
+
+.userStatusBadges {
+  @include flex(flex, flex-start, center);
+
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+}
+
+.statusBadge {
+  @include width-height(1.125rem);
 }
 
 .stats {

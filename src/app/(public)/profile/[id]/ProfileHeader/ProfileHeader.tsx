@@ -1,6 +1,6 @@
 'use client'
 
-import { MainAvatar, Typography } from '@candy.thieves/ui-kit-lumos'
+import { Block, MainAvatar, Paid, Tooltip, Typography } from '@candy.thieves/ui-kit-lumos'
 import type { UserProfile } from '@/lib/model'
 import { ProfileActions } from '@/app/(public)/profile/[id]/ProfileActions/ProfileActions'
 import s from './ProfileHeader.module.scss'
@@ -24,9 +24,28 @@ export function ProfileHeader({ profile, userId, isPersonalized }: ProfileHeader
 
       <div className={s.profileInfo}>
         <div className={s.profileTop}>
-          <Typography id={'profile-name'} className={s.profileName} color={'white'} variant={'h1'}>
-            {profile.username}
-          </Typography>
+          <div className={s.profileStatus}>
+            <Typography
+              id={'profile-name'}
+              className={s.profileName}
+              color={'white'}
+              variant={'h2'}
+            >
+              {profile.username}
+            </Typography>
+
+            <div className={s.userStatusBadges}>
+              {profile.isVerified && <Paid color={'var(--color-accent-100)'} size={18} />}
+
+              <Tooltip content={`Ban reason: ${profile.banReason ?? 'Banned by moderation'}`}>
+                {profile.isBanned && (
+                  <div className={s.statusBadge}>
+                    <Block size={18} color={'var(--color-danger-500)'} />
+                  </div>
+                )}
+              </Tooltip>
+            </div>
+          </div>
 
           {isPersonalized && <ProfileActions status={profile.viewerStatus} />}
         </div>

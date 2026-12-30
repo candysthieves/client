@@ -119,5 +119,8 @@ export const userResponseSchema = z.object({
   firstName: z.string().nullable(),
   lastName: z.string().nullable(),
   isEmailConfirmed: z.boolean(),
+  isVerified: z.boolean(),
+  isBanned: z.boolean(),
+  banReason: z.string().nullable(),
   subscription_type: accountTypeSchema,
 })

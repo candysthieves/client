@@ -17,6 +17,9 @@ export const profilePostsResponseSchema = z.object({
 
 export const userProfileSchema = z.object({
   id: z.string(),
+  isVerified: z.boolean(),
+  isBanned: z.boolean(),
+  banReason: z.string().nullable(),
   username: z.string(),
   description: z.string().nullable(),
   avatarUrl: imageSchema.nullable(),

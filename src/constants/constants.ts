@@ -8,6 +8,7 @@ export const NEXT_PUBLIC_POSTS_API_URL =
 export const NEXT_PUBLIC_RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY
 
 export const POST_DRAFT_LS_KEY = 'postDraft'
+export const BANNED_WARNING_BANNER_SS_KEY = 'bannedWarningBannerShown'
 export const FILES_UPLOAD_LIMIT = 8
 export const MAX_FILE_SIZE_MB = 5
 export const MAX_FILE_SIZE = MAX_FILE_SIZE_MB * 1024 * 1024

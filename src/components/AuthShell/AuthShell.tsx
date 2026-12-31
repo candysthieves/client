@@ -2,6 +2,7 @@
 
 import { Suspense } from 'react'
 import { AppHeader } from '@/components/AppHeader'
+import { BannedWarningBanner } from '@/components/BannedWarningBanner'
 import { GlobalLoader } from '@/components/GlobalLoader/GlobalLoader'
 import { SocketProvider } from '@/lib/api/socket/socket-provider'
 import { useAuth } from '@/lib/hooks'
@@ -25,6 +26,8 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         {isSessionResolved ? <AppHeader /> : <div className={s.headerPlaceholder} />}
         <GlobalLoader />
       </div>
+
+      {isSessionResolved && isAuthenticated && <BannedWarningBanner />}
 
       <div className={s.layout}>
         {isSessionResolved && isAuthenticated ? (

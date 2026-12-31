@@ -88,13 +88,15 @@ export const MobilePostFeed = ({
                 </Link>
 
                 {/* TODO: When the posts backend is connected, restore `const isAuthor = !!user && user.id === post.id` and pass isAuthor here. */}
-                <PostActionMenu
-                  isAuthor={isAuthor}
-                  onEdit={() => onEdit(index)}
-                  onDelete={() => onDelete(post.id)}
-                  canEdit={canEdit && isAuthor}
-                  deleteLabel={deleteLabel}
-                />
+                {!user?.isBanned && (
+                  <PostActionMenu
+                    isAuthor={isAuthor}
+                    onEdit={() => onEdit(index)}
+                    onDelete={() => onDelete(post.id)}
+                    canEdit={canEdit && isAuthor}
+                    deleteLabel={deleteLabel}
+                  />
+                )}
               </div>
               <div className={s.imageArea}>
                 <PostImagesCarousel images={post.images} alt={post.description} natural />

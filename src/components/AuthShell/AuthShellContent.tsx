@@ -21,6 +21,9 @@ export const AuthShellContent = ({ children }: { children: ReactNode }) => {
   const [logoutOpen, setLogoutOpen] = useState(false)
 
   const userId = user?.id
+  const visibleSidebarItems = user?.isBanned
+    ? sidebarItems.filter(item => item.id !== 'create')
+    : sidebarItems
 
   return (
     <div className={clsx(s.container, s.containerAuthenticated)}>
@@ -29,7 +32,7 @@ export const AuthShellContent = ({ children }: { children: ReactNode }) => {
           linkTag={Link}
           userId={userId}
           activeId={activeSidebarId}
-          items={sidebarItems}
+          items={visibleSidebarItems}
           logOutIcon={<LogOut />}
           onLogout={() => setLogoutOpen(true)}
         />

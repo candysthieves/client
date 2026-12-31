@@ -74,13 +74,15 @@ export const PostDetailsModal = ({
             </Link>
 
             {/* TODO: When the posts backend is connected, restore `const isAuthor = !!user && user.id === post.id` and pass isAuthor here. */}
-            <PostActionMenu
-              isAuthor={isAuthor}
-              onEdit={onEdit}
-              onDelete={onDelete}
-              canEdit={canEdit}
-              deleteLabel={deleteLabel}
-            />
+            {!user?.isBanned && (
+              <PostActionMenu
+                isAuthor={isAuthor}
+                onEdit={onEdit}
+                onDelete={onDelete}
+                canEdit={canEdit}
+                deleteLabel={deleteLabel}
+              />
+            )}
           </div>
 
           {/* Scrollable: author's description + comments */}
